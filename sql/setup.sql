@@ -12,3 +12,36 @@ alter table public.listings enable row level security; alter table public.listin
 drop policy if exists "public listings" on public.listings; create policy "public listings" on public.listings for select to anon,authenticated using(status in('active','sold'));
 drop policy if exists "public media" on public.listing_media; create policy "public media" on public.listing_media for select to anon,authenticated using(true);
 drop policy if exists "public storage" on storage.objects; create policy "public storage" on storage.objects for select to public using(bucket_id='listing-media');
+
+-- Explicit Data API privileges.
+-- Required for projects that do not automatically expose new tables.
+
+grant usage on schema public
+to anon, authenticated, service_role;
+
+grant select
+on table
+    public.listings,
+    public.listing_media,
+    public.announcements,
+    public.jobs,
+    public.team_members
+to anon, authenticated;
+
+grant select, insert, update, delete
+on table
+    public.profiles,
+    public.listings,
+    public.listing_media,
+    public.announcements,
+    public.jobs,
+    public.team_members
+to service_role;
+
+revoke all
+on table public.profiles
+from anon, authenticated;
+
+grant usage, select
+on all sequences in schema public
+to service_role;
