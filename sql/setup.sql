@@ -45,3 +45,33 @@ from anon, authenticated;
 grant usage, select
 on all sequences in schema public
 to service_role;
+
+grant usage on schema public
+to anon, authenticated, service_role;
+
+grant select
+on table
+    public.listings,
+    public.listing_media,
+    public.announcements,
+    public.jobs,
+    public.team_members
+to anon, authenticated;
+
+grant select, insert, update, delete
+on table
+    public.profiles,
+    public.listings,
+    public.listing_media,
+    public.announcements,
+    public.jobs,
+    public.team_members
+to service_role;
+
+revoke all
+on table public.profiles
+from anon, authenticated;
+
+grant usage, select
+on all sequences in schema public
+to service_role;
