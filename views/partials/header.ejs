@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% const seoTitle = typeof title !== 'undefined' && title ? title + ' | ZhiwaTech.bt' : 'ZhiwaTech.bt | Land, Buildings and Vehicles in Bhutan'; %>
+  <% const seoDescription = typeof description !== 'undefined' && description ? description : 'Discover land, buildings and vehicles across Bhutan on ZhiwaTech.bt. Browse clear listings, photos, videos and direct owner contacts.'; %>
+  <% const seoUrl = typeof canonicalUrl !== 'undefined' ? canonicalUrl : siteUrl + currentPath; %>
+  <% const seoImage = typeof socialImage !== 'undefined' && socialImage ? socialImage : siteUrl + '/images/social-share.jpg'; %>
+  <title><%= seoTitle %></title>
+  <meta name="description" content="<%= seoDescription %>">
+  <meta name="robots" content="<%= typeof robots !== 'undefined' ? robots : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' %>">
+  <link rel="canonical" href="<%= seoUrl %>">
+  <meta property="og:site_name" content="ZhiwaTech.bt">
+  <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>">
+  <meta property="og:title" content="<%= seoTitle %>">
+  <meta property="og:description" content="<%= seoDescription %>">
+  <meta property="og:url" content="<%= seoUrl %>">
+  <meta property="og:image" content="<%= seoImage %>">
+  <meta property="og:image:alt" content="<%= typeof socialImageAlt !== 'undefined' ? socialImageAlt : 'ZhiwaTech.bt marketplace' %>">
+  <meta property="og:locale" content="en_BT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= seoTitle %>">
+  <meta name="twitter:description" content="<%= seoDescription %>">
+  <meta name="twitter:image" content="<%= seoImage %>">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b2f57">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#030a13">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/style.css">
+  <% if (typeof structuredData !== 'undefined' && structuredData) { %><script type="application/ld+json"><%- JSON.stringify(structuredData) %></script><% } %>
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ZhiwaTech.bt home">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span class="brand-word">ZhiwaTech<span class="brand-dot">.</span><span class="brand-country">bt</span></span>
+      </a>
+
+      <button class="theme-toggle" type="button" aria-label="Change color theme" title="Color theme" data-theme-toggle><span aria-hidden="true" data-theme-icon>◐</span></button>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primaryNav" aria-expanded="false" data-menu-toggle>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation" data-menu>
+        <a href="/" data-nav-link>Home</a>
+        <a href="/listings?type=land" data-nav-link>Land</a>
+        <a href="/listings?type=building" data-nav-link>Buildings</a>
+        <a href="/listings?type=vehicle" data-nav-link>Vehicles</a>
+        <a href="/announcements" data-nav-link>Announcements</a>
+        <a href="/careers" data-nav-link>Careers</a>
+        <a href="/about" data-nav-link>About</a>
+        <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+          <a class="nav-cta" href="/admin">Dashboard</a>
+        <% } else { %>
+          <a class="nav-cta" href="/admin/login">Admin login</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <div class="menu-backdrop" data-menu-backdrop></div>
+  <main class="site-main" id="mainContent">

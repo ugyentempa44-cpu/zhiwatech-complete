@@ -1,0 +1,1 @@
+<%- include('partials/header',{title}) %><section class="section container"><h1><%=title%></h1><%items.forEach(x=>{%><article class="form" style="margin-bottom:16px"><h2><%=x.title%></h2><p><%=x.body||x.description||''%></p></article><%})%></section><%- include('partials/footer') %>

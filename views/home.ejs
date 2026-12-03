@@ -1,0 +1,42 @@
+<%- include('partials/header', { title: 'Home' }) %>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">A trusted Bhutan marketplace</span>
+      <h1>Find the right property or vehicle with confidence.</h1>
+      <p>Explore land, buildings and vehicles across Bhutan through clear details, permanent photos and direct owner contact.</p>
+      <form class="hero-search" action="/listings" method="get" role="search">
+        <label class="sr-only" for="homeSearch">Search listings</label>
+        <input id="homeSearch" name="q" type="search" placeholder="Search by title or location">
+        <select name="type" aria-label="Listing type"><option value="">All types</option><option value="land">Land</option><option value="building">Building</option><option value="vehicle">Vehicle</option></select>
+        <button type="submit">Search</button>
+      </form>
+      <div class="hero-trust"><span>Administrator-managed</span><span>Permanent media</span><span>Mobile friendly</span></div>
+    </div>
+    <aside class="hero-panel" aria-label="Browse categories">
+      <a class="category-card" href="/listings?type=land"><span class="category-icon">⌂</span><span><strong>Land</strong><small>Plots and development sites</small></span><b>→</b></a>
+      <a class="category-card" href="/listings?type=building"><span class="category-icon">▦</span><span><strong>Buildings</strong><small>Homes and commercial spaces</small></span><b>→</b></a>
+      <a class="category-card" href="/listings?type=vehicle"><span class="category-icon">◇</span><span><strong>Vehicles</strong><small>Cars and utility vehicles</small></span><b>→</b></a>
+    </aside>
+  </div>
+</section>
+<section class="section container">
+  <div class="section-heading"><div><span class="eyebrow">Recently added</span><h2>Latest listings</h2></div><a class="text-link" href="/listings">View all listings →</a></div>
+  <% if (listings && listings.length) { %>
+    <div class="listing-grid">
+      <% listings.forEach(function(item) { const image = (item.listing_media || []).find(function(media) { return media.media_type === 'image'; }); %>
+        <article class="listing-card">
+          <a class="listing-media" href="/listings/<%= item.id %>">
+            <% if (image) { %><img src="<%= image.public_url %>" alt="<%= item.title %>" loading="lazy"><% } else { %><div class="media-placeholder">ZhiwaTech.bt</div><% } %>
+            <span class="listing-badge"><%= item.listing_type %></span>
+          </a>
+          <div class="listing-content"><p class="listing-location"><%= [item.village, item.gewog, item.dzongkhag].filter(Boolean).join(', ') || 'Bhutan' %></p><h3><a href="/listings/<%= item.id %>"><%= item.title %></a></h3><div class="listing-footer"><strong>Nu. <%= Number(item.price || 0).toLocaleString() %></strong><a aria-label="View <%= item.title %>" href="/listings/<%= item.id %>">View →</a></div></div>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state"><span>⌂</span><h3>No listings yet</h3><p>New land, building and vehicle listings will appear here.</p><% if (typeof isAdmin !== 'undefined' && isAdmin) { %><a class="button" href="/admin/listings/new">Add the first listing</a><% } %></div>
+  <% } %>
+</section>
+<section class="trust-section"><div class="container trust-grid"><div><strong>Clear information</strong><span>Structured listing details</span></div><div><strong>Permanent media</strong><span>Photos and video stored safely</span></div><div><strong>Controlled publishing</strong><span>Administrator-only management</span></div></div></section>
+<%- include('partials/footer') %>
